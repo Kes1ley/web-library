@@ -1,10 +1,11 @@
-# Sistema de Cadastro de Livros — Servlet + JSP + JSF (MVC)
+- Sistema de Cadastro de Livros Servlet + JSP + JSF (MVC)
 
 Sistema web em Java para cadastro para um trabalho da faculdade, ele contém listagem e exclusão de livros,
 desenvolvido com Servlets, JSP e JSF, seguindo o padrão (MVC) utilizando tomcat.
 
 - Estrutura do projeto (MVC)
 
+```
 livraria-web/
 ├── pom.xml
 └── src/main/
@@ -25,6 +26,7 @@ livraria-web/
         └── WEB-INF/
             ├── web.xml
             └── faces-config.xml
+```
 
 - Funções
 
