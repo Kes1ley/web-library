@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+              http://xmlns.jcp.org/xml/ns/javaee/web-facesconfig_2_2.xsd"
+              version="2.2">
+
+    <!--
+        O Managed Bean controller.LivroBean já é registrado automaticamente
+        através da anotação @ManagedBean(name = "livroBean") presente na
+        própria classe. Este arquivo é mantido para deixar explícita a
+        configuração do JSF e permitir extensões futuras (navigation-rules,
+        outros beans, etc.) sem necessidade de anotações.
+    -->
+
+</faces-config>

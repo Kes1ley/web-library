@@ -1,0 +1,53 @@
+### ================= Build (Maven) ================= ###
+target/
+
+### ================= Compilados Java ================= ###
+*.class
+
+### ================= Pacotes/artefatos gerados ================= ###
+*.war
+*.jar
+*.ear
+
+### ================= Logs e crash dumps da JVM ================= ###
+*.log
+hs_err_pid*
+replay_pid*
+
+### ================= Eclipse ================= ###
+.settings/
+.project
+.classpath
+.factorypath
+bin/
+
+### ================= IntelliJ IDEA ================= ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+### ================= NetBeans ================= ###
+nbproject/
+nbbuild/
+nbdist/
+build/
+.nb-gradle/
+
+### ================= VS Code ================= ###
+.vscode/
+
+### ================= Extensão de modernização (VS Code / Copilot App Modernization) ================= ###
+# Pasta gerada automaticamente por essa extensão durante o desenvolvimento;
+# é cache/estado local da ferramenta, não é código do projeto.
+.github/modernize/
+
+### ================= Sistema Operacional ================= ###
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### ================= Config local / segredos (caso troque o DAO em memória por um banco real) ================= ###
+*.env
+application-local.properties

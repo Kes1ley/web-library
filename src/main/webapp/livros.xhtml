@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+<h:head>
+    <title>Gerenciar Livros (JSF)</title>
+    <link rel="stylesheet" type="text/css" href="#{facesContext.externalContext.requestContextPath}/css/estilo.css"/>
+</h:head>
+<h:body>
+<div class="container">
+
+    <nav>
+        <h:link outcome="/index" value="Início"/>
+        &#160;|&#160;
+        <a href="index.jsp">Voltar ao menu</a>
+    </nav>
+
+    <h1>Gerenciar livros — Interface JSF</h1>
+
+    <!-- aqui ele exibe as mensagens de sucesso/erro geradas pelo Managed Bean (LivroBean) -->
+    <h:messages globalOnly="false" layout="list" errorClass="mensagem-erro" infoClass="mensagem-sucesso"/>
+
+    <h2>Cadastrar novo livro</h2>
+    <h:form id="formCadastro">
+        <h:panelGrid columns="1">
+
+            <h:outputLabel for="titulo" value="Título:"/>
+            <h:inputText id="titulo" value="#{livroBean.titulo}" required="false"/>
+
+            <h:outputLabel for="autor" value="Autor:"/>
+            <h:inputText id="autor" value="#{livroBean.autor}" required="false"/>
+
+            <h:outputLabel for="ano" value="Ano de publicação:"/>
+            <h:inputText id="ano" value="#{livroBean.ano}" required="false"/>
+
+            <h:outputLabel for="isbn" value="ISBN:"/>
+            <h:inputText id="isbn" value="#{livroBean.isbn}" required="false"/>
+
+            <h:commandButton value="Cadastrar" action="#{livroBean.cadastrar}" styleClass="botao"/>
+        </h:panelGrid>
+    </h:form>
+
+    <h2>Livros cadastrados</h2>
+    <h:form id="formListagem">
+        <h:dataTable value="#{livroBean.livros}" var="livro"
+                     styleClass="tabela" headerClass="cabecalho">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{livro.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Título</f:facet>
+                #{livro.titulo}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Autor</f:facet>
+                #{livro.autor}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Ano</f:facet>
+                #{livro.ano}
+            </h:column>
+            <h:column>
+                <f:facet name="header">ISBN</f:facet>
+                #{livro.isbn}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Ação</f:facet>
+                <h:commandButton value="Excluir" styleClass="botao botao-excluir"
+                                 action="#{livroBean.excluir(livro.id)}">
+                    <f:param name="idExcluido" value="#{livro.id}"/>
+                </h:commandButton>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <h2>Excluir por ISBN</h2>
+    <h:form id="formExcluirIsbn">
+        <h:outputLabel for="isbnExcluir" value="ISBN do livro a excluir:"/>
+        <h:inputText id="isbnExcluir" value="#{livroBean.isbnParaExcluir}"/>
+        <h:commandButton value="Excluir por ISBN" action="#{livroBean.excluirPorIsbn}" styleClass="botao botao-excluir"/>
+    </h:form>
+
+</div>
+</h:body>
+</html>
